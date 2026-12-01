@@ -1,0 +1,4 @@
+numpy
+asyncserial
+pytest
+sipyco @ git+https://git.m-labs.hk/m-labs/sipyco.git@master#egg=sipyco
