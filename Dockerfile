@@ -17,5 +17,4 @@ RUN pip install .
 ENV PYTHONUNBUFFERED=1
 
 # Specify the default command to run the service
-#CMD ["python", "artiq_rs_fpc1500/aqctl_artiq_rs_fpc1500.py", "--simulation"]
-CMD ["pytest", "artiq_rs_fpc1500/test_artiq_rs_fpc1500.py"]
+CMD ["python", "artiq_rs_fpc1500/aqctl_artiq_rs_fpc1500.py"]

@@ -7,17 +7,12 @@ import sys
 from sipyco import common_args
 from sipyco.pc_rpc import simple_server_loop
 
-from artiq_rs_fpc1500.driver import ArtiqRsFpc1500, ArtiqRsFpc1500Sim
+from artiq_rs_fpc1500.driver import ArtiqRsFpc1500
 
 
 def get_argparser():
     parser = argparse.ArgumentParser()
     parser.add_argument("-d", "--device_ip", default=None)
-    parser.add_argument(
-        "--simulation",
-        action="store_true",
-        help="Put the driver in simulation mode, even if " "--device_ip is used.",
-    )
     common_args.simple_network_args(parser, 3290)
     common_args.verbosity_args(parser)
     return parser
@@ -29,7 +24,7 @@ def main():
 
     if not args.simulation and args.device_ip is None:
         print(
-            "You need to specify either --simulation or -d/--device_ip "
+            "You need to specify -d/--device_ip "
             "argument. Use --help for more information."
         )
         sys.exit(1)
@@ -37,10 +32,7 @@ def main():
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     try:
-        if args.simulation:
-            dev = ArtiqRsFpc1500Sim()
-        else:
-            dev = ArtiqRsFpc1500(args.device_ip)
+        dev = ArtiqRsFpc1500(args.device_ip)
         try:
             simple_server_loop(
                 {"artiq_iseg_hv_psu": dev},
