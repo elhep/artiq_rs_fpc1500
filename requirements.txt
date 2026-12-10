@@ -1,4 +1,6 @@
 numpy
 asyncserial
 pytest
+pyvisa
+pyvisa-py
 sipyco @ git+https://git.m-labs.hk/m-labs/sipyco.git@master#egg=sipyco
