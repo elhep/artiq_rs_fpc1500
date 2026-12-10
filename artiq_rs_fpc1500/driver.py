@@ -168,6 +168,10 @@ class ArtiqRsFpc1500(ArtiqRsFpc1500Interface):
         else:
             mode = "OFF"
         self.client.write(f"INIT:CONT {mode}")
+
+    async def get_sweep_mode(self):
+        mode = self.client.query("INIT:CONT?").strip()
+        return "continuous" if mode == "1" else "single"
     
     async def sweep(self):
         "Single sweep, waits for end of sweep"
